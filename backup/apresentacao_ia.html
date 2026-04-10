@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackSpot AI for Business | Inteligência de Mercado para Alta Renda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary: #0a2c4e;
+            --secondary: #00d1b2;
+            --bg: #efefef;
+            --panel-bg: #f2f2f2;
+            --text: #000;
+            --gray: #000;
+            --light-gray: #e0e0e0;
+            --white: #fff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        .container-main {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR ESQUERDO */
+        .sidebar-left {
+            width: 180px;
+            background: var(--panel-bg);
+            border-right: 1px solid var(--light-gray);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-left .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--gray);
+            background: var(--panel-bg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-left .menu-item i {
+            color: #ff6900;
+        }
+
+        .sidebar-left .menu-item:hover,
+        .sidebar-left .menu-item.active {
+            background: #f5f5f5;
+            border-left-color: var(--secondary);
+            color: #000;
+        }
+
+        /* HEADER */
+        header {
+            flex:1;
+            display: flex;
+            flex-direction: column;
+            background: var(--panel-bg);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .header-top {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--light-gray);
+            height: 80px;
+        }
+
+        .header-top h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .stackspot-logo {
+            height: 83px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            color: #ff6900;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .header-icons a:hover {
+            background: var(--secondary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .header-icons .icon-itau-logo {
+            width: 26px;
+            height: 26px;
+            padding: 1px;
+            border-radius: 5px;
+            background: #ffffff;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+
+        /* MAIN WRAPPER */
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px;
+            background: var(--panel-bg);
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        /* SCROLL NA SEÇÃO DE PROJETOS */
+        #projects {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        /* GRID DE IDEIAS */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .idea-card {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .idea-card-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .idea-card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .idea-card-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .idea-card-description {
+            font-size: 0.72rem;
+            color: #000;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .idea-card-button {
+            background: #000;
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .idea-card-button:hover {
+            opacity: 0.9;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            color: #000;
+            line-height: 1.7;
+        }
+
+        .comment-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .comment-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .comment-section textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .comment-section button {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* RESULTADOS */
+        .results-hero {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #e8f8ef 0%, #f6fffb 100%);
+            border: 1px solid #ccefdc;
+            border-left: 5px solid #2fac66;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .results-hero i {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe9db;
+            color: #ff6900;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .results-hero strong {
+            color: #000;
+            font-size: 0.95rem;
+        }
+
+        .results-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .results-list li {
+            background: var(--panel-bg);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e7efe9;
+            border-left: 6px solid #36b56f;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .results-list li i {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffe9db;
+            color: #ff6900;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .results-list li strong {
+            display: block;
+            color: #000;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .results-list li p {
+            color: #000;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* ROADMAP */
+        .roadmap-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .roadmap-container::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .roadmap-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .roadmap-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .roadmap-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .roadmap-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.4;
+            padding: 0 8px;
+        }
+
+        .roadmap-note {
+            margin-top: 16px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: #555;
+            background: #f0faf8;
+            border-left: 3px solid var(--secondary);
+            border-radius: 4px;
+        }
+
+        .overview-content ul li {
+            margin-bottom: 8px;
+        }
+
+        .overview-content ul li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-main">
+        <!-- SIDEBAR ESQUERDO -->
+        <aside class="sidebar-left">
+            <div class="menu-item active" data-section="projects">
+                <i class="fas fa-project-diagram"></i> Projetos e Ideias
+            </div>
+            <div class="menu-item" data-section="results">
+                <i class="fas fa-star"></i> Metas e Resultados
+            </div>
+        </aside>
+
+        <!-- MAIN SECTION -->
+        <div style="flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden;">
+            <!-- HEADER -->
+            <header>
+                <div class="header-top">
+                    <div class="brand-title">
+                        <img
+                            src="https://stackspot.com/wp-content/uploads/2025/04/StackSpot_Horizontal_TaglinePT.svg"
+                            alt="Logo StackSpot"
+                            class="stackspot-logo"
+                        >
+                        <h1>for Business</h1>
+                    </div>
+                    <div class="header-icons">
+                        <a href="https://www.ibge.gov.br" target="_blank" title="IBGE" data-tooltip="IBGE"><i class="fas fa-chart-bar"></i></a>
+                        <a href="https://www.visa.com.br" target="_blank" title="Visa" data-tooltip="Visa"><i class="fab fa-cc-visa"></i></a>
+                        <a href="https://www.mastercard.com.br" target="_blank" title="Mastercard" data-tooltip="Mastercard"><i class="fab fa-cc-mastercard"></i></a>
+                        <a href="https://www.itau.com.br" target="_blank" title="Itaú" data-tooltip="Itaú"><img src="img/Captura%20de%20tela%202026-03-24%20184114.jpg" alt="Logo Itaú" class="icon-itau-logo"></a>
+                        <a href="https://sebrae.com.br" target="_blank" title="Sebrae" data-tooltip="Sebrae"><i class="fas fa-briefcase"></i></a>
+                        <a href="https://valor.globo.com" target="_blank" title="Valor" data-tooltip="Valor Econômico"><i class="fas fa-newspaper"></i></a>
+                        <a href="https://exame.com" target="_blank" title="Exame" data-tooltip="Exame"><i class="fas fa-file-lines"></i></a>
+                        <a href="https://www.bcb.gov.br" target="_blank" title="Banco Central" data-tooltip="Banco Central"><i class="fas fa-landmark"></i></a>
+                    </div>
+                </div>
+
+                <!-- MAIN WRAPPER WITH SIDEBAR RIGHT -->
+                <div class="main-wrapper">
+                    <!-- MAIN CONTENT -->
+                    <main>
+                        <!-- RESULTADOS E BENEFÍCIOS -->
+                        <section id="results" class="content-section">
+                            <h2 class="section-title">Resultados e Benefícios</h2>
+                            <ul class="results-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Automação de Inteligência Competitiva</strong>
+                                        <p>Monitoramento contínuo de mercado com alertas de oportunidades</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Análise Preditiva de Churn</strong>
+                                        <p>Identificação proativa de clientes em risco antes da migração</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Otimização de Jornada do Cliente</strong>
+                                        <p>Mapeamento visual e identificação de gargalos de experiência</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Base de Conhecimento Centralizada</strong>
+                                        <p>Agente especialista em elegibilidade, benefícios e regras</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Relatórios Executivos Automáticos</strong>
+                                        <p>Geração inteligente de briefings com análises consolidadas</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>Segmentação Dinâmica</strong>
+                                        <p>Personalização de ofertas baseada em perfil de cliente</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- DETALHES DO PROJETO -->
+                        <section id="projects" class="content-section active">
+                            <div class="ideas-grid">
+                                <!-- Card 1 -->
+                                <div class="idea-card" data-id="1">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=220&fit=crop" alt="Análise de Mercado" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Agente Analista de Mercado</h3>
+                                        <p class="idea-card-description">Monitora continuamente múltiplas fontes para capturar inteligência competitiva em tempo real.</p>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div class="idea-card" data-id="2">
+                                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=220&fit=crop" alt="Jornada do Cliente" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Otimização de Jornada</h3>
+                                        <p class="idea-card-description">Mapear e visualizar a experiência do cliente para identificar gargalos e oportunidades.</p>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3 -->
+                                <div class="idea-card" data-id="3">
+                                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=220&fit=crop" alt="Especialista em Regras" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Especialista em Regras</h3>
+                                        <p class="idea-card-description">Agente centralizado com conhecimento de elegibilidade, benefícios e regras de produtos.</p>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div class="idea-card" data-id="4">
+                                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&h=220&fit=crop" alt="Análise Preditiva" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Análise Preditiva</h3>
+                                        <p class="idea-card-description">Identificar riscos de churn, oportunidades de upsell e segmentar por propensão.</p>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 5 -->
+                                <div class="idea-card" data-id="5">
+                                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=220&fit=crop" alt="Relatórios Automáticos" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Relatórios Executivos</h3>
+                                        <p class="idea-card-description">Geração automática de briefings consolidados de múltiplas fontes com análises.</p>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+
+
+                </div>
+            </header>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Título</h2>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-description">Descrição...</p>
+                <div class="comment-section">
+                    <label for="comment">Adicionar Comentário:</label>
+                    <textarea id="comment" placeholder="Digite seu comentário aqui..."></textarea>
+                    <button id="save-comment-btn">Gravar Comentário</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ideas = {
+            1: {
+                title: "Agente Analista de Mercado",
+                description: `<strong>Objetivo:</strong> Manter a equipe constantemente atualizada sobre o cenário competitivo de forma proativa.<br><br>
+                <strong>O que faz?</strong> Monitora continuamente múltiplas fontes de informação para capturar inteligência competitiva em tempo real.<br><br>
+                <strong>Fontes Monitoradas:</strong><br>
+                • Notícias Financeiras (Valor, InfoMoney, Exame)<br>
+                • Sites Institucionais de Concorrentes (Itaú, Bradesco, Santander)<br>
+                • Blogs e Comunidades de Milhas e Viagens de Luxo<br>
+                • Relatórios de Consultorias (McKinsey, BCG, Bain)<br><br>
+                <strong>Entregável:</strong> Resumo executivo semanal/diário com destaques, lançamentos, tendências e oportunidades.`
+            },
+            2: {
+                title: "Mapeamento e Otimização da Jornada do Cliente",
+                description: `<strong>Objetivo:</strong> Visualizar e entender a experiência do cliente de ponta a ponta para identificar gargalos e oportunidades.<br><br>
+                <strong>O que faz?</strong> A partir de descrições em texto, a IA gera diagrama visual da jornada e identifica pontos de atrito.<br><br>
+                <strong>Análise Aplicada:</strong><br>
+                • Identifica pontos críticos e tempo de espera<br>
+                • Sugere oportunidades de melhoria<br>
+                • Simula cenários de otimização<br><br>
+                <strong>Jornadas a Mapear:</strong><br>
+                • Onboarding de novo cliente<br>
+                • Resgate de pontos/milhas<br>
+                • Acesso a benefícios exclusivos`
+            },
+            3: {
+                title: "Agente Especialista em Regras de Negócio",
+                description: `<strong>Objetivo:</strong> Centralizar e facilitar o acesso a conhecimento complexo e disperso, reduzindo erros.<br><br>
+                <strong>O que faz?</strong> Agente de chat hiper-contextualizado treinado com todos os documentos internos de regras.<br><br>
+                <strong>Base de Conhecimento:</strong><br>
+                • Regras de elegibilidade para produtos<br>
+                • Critérios de acesso a salas VIP<br>
+                • Cláusulas de contratos com parceiros<br>
+                • Regras de pontuação e bônus<br>
+                • Políticas de reembolso e contestação<br><br>
+                <strong>Casos de Uso:</strong><br>
+                • Consulta rápida e precisa<br>
+                • Apoio à criação de campanhas<br>
+                • Atualizações automáticas de regras`
+            },
+            4: {
+                title: "Análise Preditiva de Comportamento de Cliente",
+                description: `<strong>Objetivo:</strong> Identificar riscos e oportunidades no comportamento de clientes de alta renda.<br><br>
+                <strong>O que faz?</strong> Analisa padrões de gastos, frequência de uso, categorias e comportamento temporal.<br><br>
+                <strong>Casos de Uso Principais:</strong><br>
+                • <strong>Detecção de Risco de Churn:</strong> Identifica clientes com redução de gastos<br>
+                • <strong>Oportunidades de Upsell:</strong> Recomenda produtos complementares<br>
+                • <strong>Segmentação Dinâmica:</strong> Agrupa clientes por perfil e propensão<br><br>
+                <strong>Resultado:</strong> Campanhas ultra-personalizadas com taxa de resposta mais alta.`
+            },
+            5: {
+                title: "Geração Automática de Briefings Executivos",
+                description: `<strong>Objetivo:</strong> Entregar inteligência de negócio consolidada e acionável à liderança com frequência regular.<br><br>
+                <strong>O que faz?</strong> Coleta dados de múltiplas fontes, executa análises de KPIs e gera relatórios inteligentes.<br><br>
+                <strong>Fontes de Dados:</strong><br>
+                • Sistemas internos de clientes<br>
+                • Análises de mercado<br>
+                • Dados de concorrentes<br>
+                • Indicadores econômicos<br><br>
+                <strong>Frequência:</strong> Relatórios diários, semanais ou mensais conforme demanda.<br><br>
+                <strong>Benefício:</strong> Reduz significativamente esforço manual de consolidação.`
+            }
+        };
+
+        // Menu Navigation
+        document.querySelectorAll('.sidebar-left .menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.sidebar-left .menu-item').forEach(m => m.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                item.classList.add('active');
+                const section = document.getElementById(item.dataset.section);
+                if (section) section.classList.add('active');
+            });
+        });
+
+        // Modal for Ideas
+        const modal = document.getElementById('modal');
+        const closeBtn = document.querySelector('.close-button');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const commentTextarea = document.getElementById('comment');
+        const saveCommentBtn = document.getElementById('save-comment-btn');
+
+        document.querySelectorAll('.idea-card-button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const card = btn.closest('.idea-card');
+                const id = card.dataset.id;
+                const idea = ideas[id];
+                
+                modalTitle.textContent = idea.title;
+                modalDescription.innerHTML = idea.description;
+                
+                // Load saved comment
+                const savedComment = localStorage.getItem(`comment_${id}`);
+                commentTextarea.value = savedComment || '';
+                
+                modal.classList.add('show');
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+
+        saveCommentBtn.addEventListener('click', () => {
+            const id = Object.keys(ideas).find(id => ideas[id].title === modalTitle.textContent) || 1;
+            const comment = commentTextarea.value;
+            localStorage.setItem(`comment_${id}`, comment);
+            alert('Comentário gravado com sucesso!');
+        });
+    </script>
+</body>
+</html>

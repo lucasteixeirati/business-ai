@@ -1,0 +1,1122 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackSpot AI for Business | Inteligência de Mercado para Alta Renda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary: #0a2c4e;
+            --secondary: #00d1b2;
+            --bg: #efefef;
+            --panel-bg: #f2f2f2;
+            --text: #000;
+            --gray: #000;
+            --light-gray: #e0e0e0;
+            --white: #fff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        .container-main {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR ESQUERDO */
+        .sidebar-left {
+            width: 180px;
+            background: var(--panel-bg);
+            border-right: 1px solid var(--light-gray);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-left .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--gray);
+            background: var(--panel-bg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-left .menu-item i {
+            color: #ff6900;
+        }
+
+        .sidebar-left .menu-item:hover,
+        .sidebar-left .menu-item.active {
+            background: #f5f5f5;
+            border-left-color: var(--secondary);
+            color: #000;
+        }
+
+        /* HEADER */
+        header {
+            flex:1;
+            display: flex;
+            flex-direction: column;
+            background: var(--panel-bg);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .header-top {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--light-gray);
+            height: 80px;
+        }
+
+        .header-top h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .stackspot-logo {
+            height: 83px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            color: #ff6900;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .header-icons a:hover {
+            background: var(--secondary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .header-icons .icon-itau-logo {
+            width: 26px;
+            height: 26px;
+            padding: 1px;
+            border-radius: 5px;
+            background: #ffffff;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+
+        /* MAIN WRAPPER */
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px;
+            background: var(--panel-bg);
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        /* SCROLL NA SEÇÃO DE PROJETOS */
+        #projects {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        /* GRID DE IDEIAS */
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .idea-card {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .idea-card-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .idea-card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .idea-card-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .idea-card-description {
+            font-size: 0.72rem;
+            color: #000;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .idea-card-button {
+            background: #000;
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .idea-card-button:hover {
+            opacity: 0.9;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            color: #000;
+            line-height: 1.7;
+        }
+
+        .comment-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .comment-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .comment-section textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .comment-section button {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* RESULTADOS */
+        .results-hero {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #e8f8ef 0%, #f6fffb 100%);
+            border: 1px solid #ccefdc;
+            border-left: 5px solid #2fac66;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .results-hero i {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe9db;
+            color: #ff6900;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .results-hero strong {
+            color: #000;
+            font-size: 0.95rem;
+        }
+
+        .results-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .results-list li {
+            background: var(--panel-bg);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e7efe9;
+            border-left: 6px solid #36b56f;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .results-list li i {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffe9db;
+            color: #ff6900;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .results-list li strong {
+            display: block;
+            color: #000;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .results-list li p {
+            color: #000;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* STACK BADGES */
+        .stack-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            margin: 2px 2px 6px 0;
+        }
+        .badge-stackspot { background: #fff0e6; color: #ff6900; border: 1px solid #ff6900; }
+        .badge-copilot   { background: #e6f0ff; color: #0a2c4e; border: 1px solid #0a2c4e; }
+        .badge-devin     { background: #e6fff8; color: #008060; border: 1px solid #008060; }
+        .badge-llm       { background: #f5f0ff; color: #6a0dad; border: 1px solid #8a4dcc; }
+        .badge-urgente   { background: #fff0f0; color: #cc0000; border: 1px solid #cc0000; }
+
+        /* ECOSYSTEM SECTION */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .eco-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid #0a2c4e;
+        }
+        .eco-card:nth-child(2) { border-top-color: #0a2c4e; }
+        .eco-card:nth-child(3) { border-top-color: #0a2c4e; }
+        .eco-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: #000; display: flex; align-items: center; gap: 10px; }
+        .eco-tool-logo { height: 28px; width: auto; object-fit: contain; flex-shrink: 0; }
+        .eco-card ul { list-style: none; padding: 0; margin: 0; }
+        .eco-card ul li { font-size: 0.78rem; color: #333; padding: 4px 0; border-bottom: 1px solid #f0f0f0; }
+        .eco-card ul li:last-child { border-bottom: none; }
+        .eco-card ul li::before { content: '→ '; color: #ff6900; font-weight: 700; }
+        .eco-flow {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            font-size: 0.82rem;
+            color: #333;
+            line-height: 1.7;
+            border-left: 4px solid #0a2c4e;
+        }
+        .eco-flow strong { color: #000; }
+
+        /* ROADMAP */
+        .roadmap-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .roadmap-container::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .roadmap-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .roadmap-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .roadmap-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .roadmap-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.4;
+            padding: 0 8px;
+        }
+
+        .roadmap-note {
+            margin-top: 16px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: #555;
+            background: #f0faf8;
+            border-left: 3px solid var(--secondary);
+            border-radius: 4px;
+        }
+
+        .overview-content ul li {
+            margin-bottom: 8px;
+        }
+
+        /* COVER PAGE (INÍCIO) */
+        #home.content-section.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 160px);
+        }
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 60px;
+        }
+        .cover-itau-logo {
+            height: 80px;
+            width: auto;
+            margin-bottom: 36px;
+            object-fit: contain;
+        }
+        .cover-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.2;
+            margin-bottom: 0;
+            letter-spacing: -0.5px;
+        }
+        .cover-title span { color: #ff6900; }
+        .cover-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #666;
+            letter-spacing: 0.3px;
+            max-width: 480px;
+            margin-bottom: 0;
+        }
+        .cover-divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), #ff6900);
+            border-radius: 2px;
+            margin: 28px auto;
+        }
+        .cover-author {
+            font-size: 0.82rem;
+            color: #888;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+        .cover-month {
+            font-size: 0.75rem;
+            color: #bbb;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-main">
+        <!-- SIDEBAR ESQUERDO -->
+        <aside class="sidebar-left">
+            <div class="menu-item active" data-section="home">
+                <i class="fas fa-home"></i> Início
+            </div>
+            <div class="menu-item" data-section="projects">
+                <i class="fas fa-project-diagram"></i> Projetos e Ideias
+            </div>
+            <div class="menu-item" data-section="ecosystem">
+                <i class="fas fa-layer-group"></i> Ecossistema IA
+            </div>
+            <div class="menu-item" data-section="results">
+                <i class="fas fa-star"></i> Metas e Resultados
+            </div>
+            <div class="menu-item" data-section="conclusion">
+                <i class="fas fa-flag-checkered"></i> Conclusão
+            </div>
+        </aside>
+
+        <!-- MAIN SECTION -->
+        <div style="flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden;">
+            <!-- HEADER -->
+            <header>
+                <div class="header-top">
+                    <div class="brand-title">
+                        <img
+                            src="https://stackspot.com/wp-content/uploads/2025/04/StackSpot_Horizontal_TaglinePT.svg"
+                            alt="Logo StackSpot"
+                            class="stackspot-logo"
+                        >
+                        <h1>for Business</h1>
+                    </div>
+                    <div class="header-icons">
+                        <a href="https://www.ibge.gov.br" target="_blank" title="IBGE" data-tooltip="IBGE"><i class="fas fa-chart-bar"></i></a>
+                        <a href="https://www.visa.com.br" target="_blank" title="Visa" data-tooltip="Visa"><i class="fab fa-cc-visa"></i></a>
+                        <a href="https://www.mastercard.com.br" target="_blank" title="Mastercard" data-tooltip="Mastercard"><i class="fab fa-cc-mastercard"></i></a>
+                        <a href="https://www.itau.com.br" target="_blank" title="Itaú" data-tooltip="Itaú"><img src="img/logoItau.jpg" alt="Logo Itaú" class="icon-itau-logo"></a>
+                        <a href="https://sebrae.com.br" target="_blank" title="Sebrae" data-tooltip="Sebrae"><i class="fas fa-briefcase"></i></a>
+                        <a href="https://valor.globo.com" target="_blank" title="Valor" data-tooltip="Valor Econômico"><i class="fas fa-newspaper"></i></a>
+                        <a href="https://exame.com" target="_blank" title="Exame" data-tooltip="Exame"><i class="fas fa-file-lines"></i></a>
+                        <a href="https://www.bcb.gov.br" target="_blank" title="Banco Central" data-tooltip="Banco Central"><i class="fas fa-landmark"></i></a>
+                    </div>
+                </div>
+
+                <!-- MAIN WRAPPER WITH SIDEBAR RIGHT -->
+                <div class="main-wrapper">
+                    <!-- MAIN CONTENT -->
+                    <main>
+                        <!-- INÍCIO / CAPA DA APRESENTAÇÃO -->
+                        <section id="home" class="content-section active">
+                            <div class="cover-page">
+                                <div class="cover-divider"></div>
+                                <h1 class="cover-title">Inteligência de Mercado<br>para <span>Alta Renda</span></h1>
+                                <div class="cover-divider"></div>
+                                <p class="cover-subtitle">Aplicação de IA Generativa com StackSpot AI</p>
+                                <p class="cover-author">Lucas Teixeira</p>
+                            </div>
+                        </section>
+
+                        <!-- CONCLUSÃO -->
+                        <section id="conclusion" class="content-section">
+                            <div class="cover-page">
+                                <div class="cover-divider"></div>
+                                <h1 class="cover-title">E aí, <span>ficou com dúvidas?</span></h1>
+                                <div class="cover-divider"></div>
+                                <p class="cover-subtitle" style="font-size:1.05rem;">Pode perguntar à vontade — prometo que nenhuma IA foi machucada durante essa apresentação. 🤖</p>
+                                <p style="margin-top: 36px; font-size: 0.78rem; color: #aaa; letter-spacing: 1.5px; text-transform: uppercase;">Perguntas &amp; Respostas</p>
+                                <p style="margin-top: 28px; font-size: 0.75rem; color: #bbb; letter-spacing: 1px; text-transform: uppercase;">Obrigado pela atenção</p>
+                            </div>
+                        </section>
+
+                        <!-- RESULTADOS E BENEFÍCIOS -->
+                        <section id="results" class="content-section">
+                            <h2 class="section-title">Metas, Resultados e Benefícios</h2>
+                            <ul class="results-list">
+                                <li>
+                                    <i class="fas fa-bolt"></i>
+                                    <div>
+                                        <strong>Validação de Campanhas em &lt; 30 segundos</strong>
+                                        <p>Antes: 3–5 dias úteis no jurídico. Agente Compliance Checker elimina retrabalho e risco regulatório.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-user-shield"></i>
+                                    <div>
+                                        <strong>Retenção Proativa — Score de Churn em Tempo Real</strong>
+                                        <p>Identifica clientes em risco antes da migração. Processo inexistente hoje → tempo real com StackSpot AI.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-book-open"></i>
+                                    <div>
+                                        <strong>Consulta de Regras de 30 min → 1 minuto</strong>
+                                        <p>Agente RAG com Knowledge Base de contratos, elegibilidade e parceiros. Cita fonte, página e versão.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-newspaper"></i>
+                                    <div>
+                                        <strong>Briefings Executivos de 4–6h → 15 minutos</strong>
+                                        <p>Multi-Agent coleta KPIs, analisa mercado e redige narrativa executiva em PT-BR automaticamente.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-book-open"></i>
+                                    <div>
+                                        <strong>Consulta de Regras e Contratos Complexos → Segundos</strong>
+                                        <p>Agente RAG com Knowledge Base de T&C, contratos de parceiros e elegibilidade. Responde com citação de fonte, página e versão.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-heartbeat"></i>
+                                    <div>
+                                        <strong>Ativação de Benefícios Wellness Pouco Usados</strong>
+                                        <p>Agente mapeia benefícios de saúde sem uso por segmento e recomenda abordagem personalizada ao analista.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-globe"></i>
+                                    <div>
+                                        <strong>Monitoramento Geopolítico-Patrimonial em Tempo Real</strong>
+                                        <p>Agente monitora riscos cambiais, tarifas e eleições e alerta gerentes de clientes com exposição internacional.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>
+                                        <strong>Monitoramento de Mercado 24/7 Automatizado</strong>
+                                        <p>Market Intel Multi-Agent com Web Search monitora concorrentes e gera alertas de lançamentos e mudanças.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- ECOSSISTEMA IA -->
+                        <section id="ecosystem" class="content-section">
+                            <h2 class="section-title">Ecossistema: StackSpot + Copilot + Devin</h2>
+                            <div class="ecosystem-grid">
+                                <div class="eco-card">
+                                    <h3><img src="img/logoStackspot.jpg" alt="StackSpot AI" class="eco-tool-logo">StackSpot AI</h3>
+                                    <ul>
+                                        <li>Criação de Agentes com LLM escolhida</li>
+                                        <li>Knowledge Bases personalizadas</li>
+                                        <li>Quick Commands (integração com APIs)</li>
+                                        <li>Ferramentas de Web Search integradas</li>
+                                        <li>Orquestração Multi-Agent</li>
+                                        <li>Escolha de LLM por agente</li>
+                                    </ul>
+                                </div>
+                                <div class="eco-card">
+                                    <h3><img src="img/logoCopilot.jpg" alt="GitHub Copilot" class="eco-tool-logo">GitHub Copilot</h3>
+                                    <ul>
+                                        <li>Engenharia de prompts para os agentes</li>
+                                        <li>Criação de system prompts reutilizáveis</li>
+                                        <li>Code review das integrações</li>
+                                        <li>Geração de Quick Commands via código</li>
+                                        <li>Refinamento de templates de relatório</li>
+                                        <li>Validação e testes dos fluxos de agentes</li>
+                                    </ul>
+                                </div>
+                                <div class="eco-card">
+                                    <h3><img src="img/logoDevin.png" alt="Devin" class="eco-tool-logo" style="height:35px;">Devin</h3>
+                                    <ul>
+                                        <li>Construção de endpoints (Quick Commands)</li>
+                                        <li>Pipelines de ingestão de dados e feeds</li>
+                                        <li>Treinamento e deploy de modelos preditivos</li>
+                                        <li>Web scrapers para monitoramento externo</li>
+                                        <li>Deploy de features completas</li>
+                                        <li>Integrações com sistemas core banking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="eco-flow">
+                                <strong>Como as 3 ferramentas se integram na prática:</strong><br><br>
+                                <strong>1. Design do Agente →</strong> Engenheiro usa <span style="color:#0a2c4e;font-weight:600">Copilot</span> para escrever o system prompt, definir instruções e criar Quick Commands via código.<br>
+                                <strong>2. Execução em Produção →</strong> <span style="color:#ff6900;font-weight:600">StackSpot AI</span> roda o agente com a Knowledge Base + LLM selecionada + ferramentas web + Quick Commands.<br>
+                                <strong>3. Automações e Integrações →</strong> <span style="color:#008060;font-weight:600">Devin</span> constrói os endpoints que os Quick Commands consomem, os scrapers, e faz o deploy das features.<br><br>
+                                <strong>Foco da apresentação:</strong> Três ferramentas, um objetivo — <span style="color:#ff6900;font-weight:600">StackSpot AI</span> orquestra os agentes, <span style="color:#0a2c4e;font-weight:600">Copilot</span> acelera o design e a qualidade, <span style="color:#008060;font-weight:600">Devin</span> constrói as integrações. Juntas, entregam eficiência imediata e escalabilidade sustentável.
+                            </div>
+                        </section>
+
+                        <!-- DETALHES DO PROJETO -->
+                        <section id="projects" class="content-section">
+                            <div class="ideas-grid">
+                                <!-- Card 1 -->
+                                <div class="idea-card" data-id="1">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=220&fit=crop" alt="Análise de Mercado" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Agente Analista de Mercado</h3>
+                                        <p class="idea-card-description">Multi-Agent que monitora concorrentes, feeds de notícias e gera relatório executivo semanal automaticamente.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot Multi-Agent</span><span class="stack-badge badge-llm">GPT-4o</span><span class="stack-badge badge-devin">Devin</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div class="idea-card" data-id="2">
+                                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=220&fit=crop" alt="Jornada do Cliente" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Otimização de Jornada</h3>
+                                        <p class="idea-card-description">Agente que mapeia a jornada do cliente em Mermaid, identifica pontos de atrito e simula melhorias.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot Agent</span><span class="stack-badge badge-llm">GPT-4o</span><span class="stack-badge badge-copilot">Copilot</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3 -->
+                                <div class="idea-card" data-id="3">
+                                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=220&fit=crop" alt="Especialista em Regras" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Especialista em Regras (RAG)</h3>
+                                        <p class="idea-card-description">Knowledge Base de contratos e elegibilidade. Consultas em linguagem natural com citação de fonte, página e versão.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot KB</span><span class="stack-badge badge-llm">Claude 3.5 Sonnet</span><span class="stack-badge badge-devin">Devin</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div class="idea-card" data-id="4">
+                                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&h=220&fit=crop" alt="Análise Preditiva" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Radar de Retenção / Churn</h3>
+                                        <p class="idea-card-description">Score de risco em tempo real via Quick Commands. Identifica clientes em risco e recomenda ação personalizada.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot + QC</span><span class="stack-badge badge-llm">GPT-4o mini</span><span class="stack-badge badge-devin">Devin</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 5 -->
+                                <div class="idea-card" data-id="5">
+                                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=220&fit=crop" alt="Relatórios Automáticos" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Briefings Executivos Automáticos</h3>
+                                        <p class="idea-card-description">Multi-Agent coleta KPIs internos, analisa mercado e redige briefing executivo em PT-BR. De 4–6h para 15 minutos.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot Multi-Agent</span><span class="stack-badge badge-llm">Claude 3.5 Sonnet</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 6 -->
+                                <div class="idea-card" data-id="6">
+                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=220&fit=crop" alt="Simulador" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Simulador de Produtos e Campanhas</h3>
+                                        <p class="idea-card-description">Analista descreve cenário em linguagem natural. Agente retorna projeção de impacto em 3 cenários (base/otimista/pessimista).</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot Agent</span><span class="stack-badge badge-llm">GPT-4o</span><span class="stack-badge badge-devin">Devin</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                                                <!-- Card 7 -->
+                                <div class="idea-card" data-id="7">
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=220&fit=crop" alt="Alerta Geopolitico" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Alerta Geopolítico-Patrimonial</h3>
+                                        <p class="idea-card-description">Monitora riscos cambiais, tarifas e eleições em tempo real e gera alertas personalizados para clientes com exposição a ativos internacionais.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot Agent</span><span class="stack-badge badge-llm">GPT-4o mini</span><span class="stack-badge badge-devin">Devin</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 8 -->
+                                <div class="idea-card" data-id="8">
+                                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&h=220&fit=crop" alt="Health and Wellness" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Health &amp; Wellness — Bem-Estar</h3>
+                                        <p class="idea-card-description">Mapeia benefícios de saúde pouco utilizados e recomenda ativação personalizada por segmento. Licenças por ansiedade +68% em 2025.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot KB + QC</span><span class="stack-badge badge-llm">Claude 3.5 Sonnet</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card 9 -->
+                                <div class="idea-card" data-id="9">
+                                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=220&fit=crop" alt="Compliance" class="idea-card-image">
+                                    <div class="idea-card-content">
+                                        <h3 class="idea-card-title">Compliance Checker de Campanhas</h3>
+                                        <p class="idea-card-description">Valida campanha contra contratos de parceiros e BACEN em &lt; 30s. Antes: 3–5 dias no jurídico. Benchmark: JPMorgan, BBVA.</p>
+                                        <div><span class="stack-badge badge-stackspot">StackSpot KB + QC</span><span class="stack-badge badge-llm">Claude 3.5 Sonnet</span></div>
+                                        <button class="idea-card-button">Ver Detalhes</button>
+                                    </div>
+                                </div>
+</div>
+                            </div>
+                        </section>
+                    </main>
+
+
+                </div>
+            </header>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Título</h2>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-description">Descrição...</p>
+                <div class="comment-section">
+                    <label for="comment">Adicionar Comentário:</label>
+                    <textarea id="comment" placeholder="Digite seu comentário aqui..."></textarea>
+                    <button id="save-comment-btn">Gravar Comentário</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ideas = {
+            1: {
+                title: "Agente Analista de Mercado",
+                description: `<strong>Objetivo:</strong> Manter a equipe constantemente atualizada sobre o cenário competitivo de forma proativa.<br><br>
+                <strong>Arquitetura StackSpot (Multi-Agent):</strong><br>
+                • Agente Gerente: "Market Intel" orquestra sub-agentes<br>
+                • Sub-agente "Analista de Notícias" → síntese diária de feeds via Web Search<br>
+                • Sub-agente "Analista de Competidores" → benchmarks comparativos<br>
+                • Sub-agente "Gerador de Relatório" → formata briefing executivo<br>
+                • Quick Command: GET /api/cartoes-ativos → portfólio atual do banco<br><br>
+                <strong>LLM:</strong> GPT-4o ou Claude 3.5 Sonnet<br>
+                <strong>Copilot:</strong> Cria system prompts de cada sub-agente<br>
+                <strong>Devin:</strong> Pipeline de ingestão de feeds + endpoint de portfólio<br><br>
+                <strong>Fontes Monitoradas:</strong> Valor, InfoMoney, Exame, sites de Itaú, Bradesco, Santander, BB, C6<br><br>
+                <strong>Entregável:</strong> Resumo executivo semanal/diário com lançamentos, pontos, benefícios, tendências e oportunidades de diferenciação.`
+            },
+            2: {
+                title: "Otimização de Jornada do Cliente",
+                description: `<strong>Objetivo:</strong> Visualizar e entender a experiência do cliente de ponta a ponta para identificar gargalos.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Agente: "Journey Mapper"<br>
+                • Knowledge Base: NPS, feedbacks, logs de atendimento indexados<br>
+                • Quick Command: GET /api/feedbacks/jornada?tipo=onboarding<br>
+                • Gera diagrama Mermaid + análise de pontos críticos<br><br>
+                <strong>LLM:</strong> GPT-4o (melhor em diagramas estruturados e raciocínio de processo)<br><br>
+                <strong>A IA pensa como o cliente:</strong><br>
+                • "Por que a análise de crédito demora tanto?"<br>
+                • "Poderíamos oferecer um benefício imediato após a aprovação?"<br>
+                • Simula cenários de redução de etapas e aceleração<br><br>
+                <strong>Jornadas:</strong> Onboarding, resgate de pontos, salas VIP, contestação, upgrade`
+            },
+            3: {
+                title: "Agente Especialista em Regras (RAG)",
+                description: `<strong>Objetivo:</strong> Centralizar conhecimento disperso de regras, reduzindo erros e acelerando criação de campanhas.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Knowledge Base: PDFs de T&C, contratos de parceiros, planilhas de elegibilidade<br>
+                • Quick Command: GET /api/regras/elegibilidade?cartao=X&cliente=Y<br>
+                • Quick Command: GET /api/parceiros/lounge-rules?aeroporto=Z<br>
+                • Instrução: "Sempre cite documento, página e versão. Se confiança &lt; 80%, escale para humano."<br><br>
+                <strong>LLM:</strong> Claude 3.5 Sonnet (preciso em raciocínio jurídico/contratual)<br>
+                <strong>Devin:</strong> Constrói Quick Commands de APIs internas de regras<br><br>
+                <strong>Exemplo de consulta:</strong> "Quais regras de acesso à sala VIP da Latam para clientes Black com gasto R$20k/mês?"<br>
+                → Agente responde com precisão e cita a fonte exata (documento, página, versão)<br><br>
+                <strong>Apoio a campanhas:</strong> Analista descreve ideia → Agente valida conflitos → Sugere ajustes`
+            },
+            4: {
+                title: "Radar de Retenção / Churn Preditivo",
+                description: `<strong>Objetivo:</strong> Identificar riscos e oportunidades no comportamento de clientes de alta renda proativamente.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Quick Command: GET /api/clientes/churn-score?id=X<br>
+                • Quick Command: GET /api/clientes/historico-gasto?id=X&meses=12<br>
+                • Quick Command: POST /api/acoes/criar-oferta<br>
+                • Resposta: "Cliente X tem score 87% de risco. Recomendo: [ação personalizada]"<br><br>
+                <strong>LLM:</strong> GPT-4o mini (análise de dados estruturados — melhor custo-benefício)<br>
+                <strong>Devin:</strong> Treina e serve modelo de churn + expõe via REST para Quick Command<br><br>
+                <strong>Casos de Uso:</strong><br>
+                • Detecção de churn: redução de gastos, benefícios sem uso, inatividade<br>
+                • Upsell/Cross-sell: clientes prontos para upgrade<br>
+                • Segmentação dinâmica por propensão a benefícios`
+            },
+            5: {
+                title: "Briefings Executivos Automáticos",
+                description: `<strong>Objetivo:</strong> De 4–6 horas de consolidação manual para 15 minutos automatizados.<br><br>
+                <strong>Arquitetura StackSpot (Multi-Agent):</strong><br>
+                • Sub-agente "Coletor de KPIs" → Quick Commands para APIs internas<br>
+                • Sub-agente "Analista de Mercado" → Web Search + Knowledge Base<br>
+                • Sub-agente "Redator Executivo" → narrativa em PT-BR estruturada<br><br>
+                <strong>LLM:</strong> Claude 3.5 Sonnet (melhor qualidade de escrita executiva em PT-BR)<br><br>
+                <strong>Conteúdo dos Briefings:</strong><br>
+                • KPIs: novos cartões, volume, receita, NPS, churn<br>
+                • Movimentos de concorrentes e tendências de consumo<br>
+                • Alertas de anomalias e recomendações estratégicas<br><br>
+                <strong>Formatos:</strong> Markdown, Word/PPT, email formatado, dashboard`
+            },
+            6: {
+                title: "Simulador de Produtos e Campanhas",
+                description: `<strong>Objetivo:</strong> Validar ideias antes da implementação real, reduzindo riscos e acelerando time-to-market.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Knowledge Base: histórico de lançamentos + dados de mercado<br>
+                • Quick Command: POST /api/simulacao/run → modelo de simulação (Devin)<br>
+                • Quick Command: GET /api/base-clientes/segmento?perfil=XYZ<br><br>
+                <strong>LLM:</strong> GPT-4o (raciocínio quantitativo e análise de cenários)<br>
+                <strong>Devin:</strong> Constrói modelo de simulação (regressão + Monte Carlo) + endpoint REST<br><br>
+                <strong>Exemplos de simulação:</strong><br>
+                • "Adicionar cashback 2% em restaurantes para Black" → adesão, custo, impacto na receita<br>
+                • "Upgrade gratuito Platinum com R$50k/ano" → elegíveis, custo total, impacto no churn<br>
+                • "E se aumentarmos a anuidade em 10%?" → impacto preciso em churn e receita`
+            },
+            7: {
+                title: "Alerta Geopolítico-Patrimonial",
+                description: `<strong>Objetivo:</strong> Monitorar riscos geopolíticos e alertar clientes com perfil exposto a volatilidade cambial, commodities e eleições.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Tool: Web Search → Forbes Brasil, Reuters, Bloomberg, G1<br>
+                • Knowledge Base: perfis de clientes com exposição a ativos internacionais<br>
+                • Quick Command: GET /api/clientes/perfil-risco-cambial<br>
+                • Gera alertas personalizados por segmento de cliente<br><br>
+                <strong>LLM:</strong> GPT-4o mini (monitoramento contínuo com custo reduzido)<br>
+                <strong>Devin:</strong> Constrói scrapers de feeds regulatórios e cambiais externos<br><br>
+                <strong>Clientes alvo:</strong> Investimentos > R$ 6M com exposição internacional, agronegócio, exportação<br><br>
+                <strong>Alertas gerados:</strong> Variações PTAX, tarifas comerciais EUA, movimentos Banco Central, riscos eleitorais 2026`
+            },
+            8: {
+                title: "Health & Wellness — Benefícios de Bem-Estar",
+                description: `<strong>Objetivo:</strong> Mapear benefícios de saúde e bem-estar pouco utilizados e recomendar ativação personalizada por segmento.<br><br>
+                <strong>Contexto:</strong> Licenças por ansiedade/burnout cresceram +68% em 2023–2025. Wellness virou diferenciador premium no segmento de alta renda.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Knowledge Base: catálogo de benefícios de saúde e wellness do portfólio<br>
+                • Quick Command: GET /api/clientes/beneficios-sem-uso?categoria=wellness<br>
+                • Recomenda ao analista quais clientes contatar e qual benefício ativar<br><br>
+                <strong>LLM:</strong> Claude 3.5 Sonnet (tom empático, recomendações personalizadas)<br><br>
+                <strong>Benefícios ativáveis:</strong> Apps de meditação, spas parceiros, plataformas de saúde mental, nutrição, check-up médico VIP`
+            },
+            9: {
+                title: "Compliance Checker de Campanhas",
+                description: `<strong>Objetivo:</strong> Validar campanhas contra regras contratuais e regulatórias antes de qualquer escalação jurídica.<br><br>
+                <strong>O problema real:</strong> Analista cria promoção de pontos para salas VIP sem perceber que viola cláusula de exclusividade do parceiro. Jurídico descobre 3–5 dias depois. Retrabalho total.<br><br>
+                <strong>Arquitetura StackSpot:</strong><br>
+                • Knowledge Base: contratos de parceiros, BACEN, políticas internas, CDC<br>
+                • Quick Command: GET /api/parceiros/restricoes-ativas<br>
+                • Quick Command: GET /api/campanhas/historico-aprovadas<br>  
+                • Analista submete briefing em linguagem natural → resposta em &lt; 30 segundos<br>
+                • ✅ APROVADO / ⚠️ AJUSTE NECESSÁRIO / ❌ BLOQUEADO + cláusula exata<br><br>
+                <strong>LLM:</strong> Claude 3.5 Sonnet (preciso em raciocínio jurídico)<br><br>
+                <strong>Benchmark:</strong> JPMorgan (COiN evoluído para agentes), BBVA (AI compliance layer)<br><br>
+                <strong>Antes:</strong> 3–5 dias úteis | <strong>Depois:</strong> &lt; 30 segundos`
+            }
+        };
+
+        // Menu Navigation
+        document.querySelectorAll('.sidebar-left .menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.sidebar-left .menu-item').forEach(m => m.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                item.classList.add('active');
+                const section = document.getElementById(item.dataset.section);
+                if (section) section.classList.add('active');
+            });
+        });
+
+        // Modal for Ideas
+        const modal = document.getElementById('modal');
+        const closeBtn = document.querySelector('.close-button');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const commentTextarea = document.getElementById('comment');
+        const saveCommentBtn = document.getElementById('save-comment-btn');
+
+        let currentCardId = null;
+
+        document.querySelectorAll('.idea-card-button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const card = btn.closest('.idea-card');
+                currentCardId = card.dataset.id;
+                const idea = ideas[currentCardId];
+                if (!idea) return;
+                
+                modalTitle.textContent = idea.title;
+                modalDescription.innerHTML = idea.description;
+                
+                // Load saved comment
+                const savedComment = localStorage.getItem(`comment_${currentCardId}`);
+                commentTextarea.value = savedComment || '';
+                
+                modal.classList.add('show');
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+
+        saveCommentBtn.addEventListener('click', () => {
+            if (!currentCardId) return;
+            const comment = commentTextarea.value;
+            localStorage.setItem(`comment_${currentCardId}`, comment);
+            alert('Comentário gravado com sucesso!');
+        });
+    </script>
+</body>
+</html>

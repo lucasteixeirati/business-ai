@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop de IA | RT - Cartoes Alta Renda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --itau-orange: #ff6200;
+            --itau-orange-deep: #e05300;
+            --ink: #0f172a;
+            --ink-soft: #344054;
+            --blue: #123c7a;
+            --blue-soft: #dce7fb;
+            --surface: #f6f8fc;
+            --card: rgba(255, 255, 255, 0.84);
+            --line: rgba(15, 23, 42, 0.08);
+            --white: #ffffff;
+            --shadow: 0 24px 70px rgba(18, 60, 122, 0.16);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: "Source Sans 3", sans-serif;
+            color: var(--ink);
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top left, rgba(255, 98, 0, 0.22), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(18, 60, 122, 0.16), transparent 24%),
+                linear-gradient(145deg, #fff8f3 0%, #f6f8fc 46%, #eef4ff 100%);
+        }
+
+        .presentation-shell {
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr);
+            height: 100vh;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 28px 22px;
+            background: rgba(255, 255, 255, 0.7);
+            border-right: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .brand-box,
+        .participants-box,
+        .agenda-box {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .brand-box {
+            padding: 18px;
+        }
+
+        .brand-box img {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: block;
+            margin-bottom: 16px;
+            object-fit: cover;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 98, 0, 0.12);
+            color: var(--itau-orange-deep);
+            font-size: 0.77rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .brand-box h1 {
+            margin-top: 14px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.45rem;
+            line-height: 1.08;
+        }
+
+        .brand-box p {
+            margin-top: 10px;
+            color: var(--ink-soft);
+            font-size: 0.98rem;
+            line-height: 1.4;
+        }
+
+        .participants-box,
+        .agenda-box {
+            padding: 18px;
+        }
+
+        .box-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .participant-item {
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .participant-item:first-of-type {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .participant-item strong {
+            display: block;
+            font-size: 0.96rem;
+            margin-bottom: 4px;
+        }
+
+        .participant-item span {
+            color: var(--ink-soft);
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+
+        .menu-item {
+            width: 100%;
+            text-align: left;
+            border: 0;
+            background: transparent;
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.24s ease;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(255, 98, 0, 0.14), rgba(18, 60, 122, 0.08));
+            color: var(--ink);
+            transform: translateX(2px);
+        }
+
+        .menu-item i {
+            width: 18px;
+            color: var(--itau-orange);
+        }
+
+        main {
+            padding: 28px;
+            min-width: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: calc(100vh - 56px);
+            padding: 34px;
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.72));
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: auto;
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top right, rgba(255, 98, 0, 0.18), transparent 22%),
+                radial-gradient(circle at bottom left, rgba(18, 60, 122, 0.11), transparent 25%);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeUp 0.45s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .slide-kicker {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--itau-orange-deep);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .slide-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(2rem, 3vw, 3.2rem);
+            line-height: 1.02;
+            max-width: 900px;
+        }
+
+        .slide-subtitle {
+            margin-top: 12px;
+            max-width: 760px;
+            color: var(--ink-soft);
+            font-size: 1.08rem;
+            line-height: 1.45;
+        }
+
+        .slide-tag {
+            flex-shrink: 0;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(18, 60, 122, 0.08);
+            color: var(--blue);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .cover-slide {
+            background:
+                linear-gradient(135deg, rgba(10, 18, 36, 0.93), rgba(18, 60, 122, 0.92)),
+                linear-gradient(120deg, #ff6200, #ff8d3a);
+            color: var(--white);
+        }
+
+        .cover-slide::before {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 98, 0, 0.54), transparent 18%),
+                radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.14), transparent 18%),
+                radial-gradient(circle at 80% 86%, rgba(255, 98, 0, 0.35), transparent 18%);
+        }
+
+        .cover-layout {
+            min-height: calc(100vh - 124px);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+            gap: 28px;
+            align-items: end;
+        }
+
+        .cover-mark {
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.12);
+            padding: 12px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 26px;
+        }
+
+        .cover-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .cover-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(3rem, 5.8vw, 5.4rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            max-width: 760px;
+        }
+
+        .cover-title span {
+            color: #ffb179;
+        }
+
+        .cover-subtitle {
+            margin-top: 22px;
+            max-width: 700px;
+            color: rgba(255,255,255,0.84);
+            font-size: 1.22rem;
+            line-height: 1.45;
+        }
+
+        .cover-footer {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 999px;
+            color: rgba(255,255,255,0.92);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .cover-side-panel {
+            align-self: stretch;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cover-side-panel h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+        }
+
+        .speaker-card {
+            padding: 14px 0;
+            border-top: 1px solid rgba(255,255,255,0.14);
+        }
+
+        .speaker-card:first-of-type {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .speaker-card strong {
+            display: block;
+            font-size: 1rem;
+        }
+
+        .speaker-card span {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255,255,255,0.72);
+            line-height: 1.4;
+        }
+
+        .cover-base {
+            color: rgba(255,255,255,0.74);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .grid-2,
+        .grid-3 {
+            display: grid;
+            gap: 18px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .feature-card,
+        .compare-card,
+        .tool-card,
+        .practice-card,
+        .highlight-band,
+        .visual-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card i,
+        .compare-card i,
+        .tool-card i,
+        .practice-card i,
+        .visual-node i {
+            color: var(--itau-orange);
+        }
+
+        .feature-card h3,
+        .compare-card h3,
+        .tool-card h3,
+        .practice-card h3,
+        .visual-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.1rem;
+            margin: 14px 0 8px;
+        }
+
+        .feature-card p,
+        .compare-card p,
+        .tool-card p,
+        .practice-card p,
+        .visual-card p,
+        .highlight-band p {
+            color: var(--ink-soft);
+            line-height: 1.45;
+        }
+
+        .feature-list,
+        .clean-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .feature-list li,
+        .clean-list li {
+            display: flex;
+            gap: 10px;
+            line-height: 1.42;
+        }
+
+        .feature-list li::before,
+        .clean-list li::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--itau-orange), #ff9b57);
+            flex-shrink: 0;
+        }
+
+        .intro-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            gap: 22px;
+        }
+
+        .hero-visual {
+            min-height: 100%;
+            border-radius: var(--radius-xl);
+            background:
+                linear-gradient(160deg, rgba(18, 60, 122, 0.96), rgba(255, 98, 0, 0.92)),
+                linear-gradient(145deg, #123c7a, #ff6200);
+            padding: 24px;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 24px 44px rgba(18, 60, 122, 0.22);
+        }
+
+        .figure-space {
+            flex: 1;
+            min-height: 420px;
+            border-radius: 22px;
+            border: 1px dashed rgba(255,255,255,0.24);
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+
+        .figure-space img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .hero-visual h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.3rem;
+            line-height: 1.12;
+            margin-bottom: 10px;
+        }
+
+        .hero-visual p {
+            color: rgba(255,255,255,0.78);
+            line-height: 1.45;
+        }
+
+        .metric-stack {
+            display: grid;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .metric-chip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .metric-chip strong {
+            font-size: 1rem;
+        }
+
+        .metric-chip span {
+            color: rgba(255,255,255,0.72);
+            font-size: 0.92rem;
+        }
+
+        .mini-caption {
+            margin-top: 16px;
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.68);
+        }
+
+        .compare-layout {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .compare-card.bad {
+            background: linear-gradient(180deg, rgba(255, 242, 238, 0.95), rgba(255, 255, 255, 0.86));
+        }
+
+        .compare-card.good {
+            background: linear-gradient(180deg, rgba(236, 246, 255, 0.95), rgba(255, 255, 255, 0.86));
+        }
+
+        .prompt-box {
+            margin: 14px 0;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            font-family: Consolas, monospace;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .result-box {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.82);
+            border-left: 4px solid var(--itau-orange);
+            color: var(--ink-soft);
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .principle-card {
+            padding: 18px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,250,255,0.78));
+            border: 1px solid var(--line);
+        }
+
+        .principle-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255, 98, 0, 0.12);
+            color: var(--itau-orange-deep);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .principle-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .ecosystem-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+            gap: 20px;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .tool-card img {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .score-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .score-chip {
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(18, 60, 122, 0.08);
+            color: var(--blue);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .visual-card {
+            min-height: 100%;
+            background: linear-gradient(180deg, rgba(18, 60, 122, 0.08), rgba(255, 255, 255, 0.86));
+        }
+
+        .visual-network {
+            display: grid;
+            place-items: center;
+            min-height: 360px;
+            position: relative;
+            margin-top: 18px;
+        }
+
+        .visual-center {
+            position: relative;
+            z-index: 2;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), #2b6bd6);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(18, 60, 122, 0.24);
+        }
+
+        .visual-center strong {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.15rem;
+        }
+
+        .visual-node {
+            position: absolute;
+            width: 150px;
+            min-height: 88px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.92);
+            border: 1px solid var(--line);
+            box-shadow: 0 16px 28px rgba(15, 23, 42, 0.08);
+            padding: 14px;
+        }
+
+        .visual-node strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.94rem;
+        }
+
+        .visual-node span {
+            display: block;
+            color: var(--ink-soft);
+            font-size: 0.84rem;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .node-top {
+            top: 6px;
+            left: calc(50% - 75px);
+        }
+
+        .node-left {
+            left: 18px;
+            top: calc(50% - 44px);
+        }
+
+        .node-right {
+            right: 18px;
+            top: calc(50% - 44px);
+        }
+
+        .node-bottom-left {
+            left: 62px;
+            bottom: 12px;
+        }
+
+        .node-bottom-right {
+            right: 62px;
+            bottom: 12px;
+        }
+
+        .visual-line {
+            position: absolute;
+            background: linear-gradient(90deg, rgba(255, 98, 0, 0.46), rgba(18, 60, 122, 0.28));
+            z-index: 1;
+            transform-origin: left center;
+        }
+
+        .line-1 {
+            width: 2px;
+            height: 72px;
+            top: 74px;
+            left: calc(50% - 1px);
+        }
+
+        .line-2 {
+            width: 102px;
+            height: 2px;
+            top: calc(50% - 1px);
+            left: 146px;
+        }
+
+        .line-3 {
+            width: 102px;
+            height: 2px;
+            top: calc(50% - 1px);
+            right: 146px;
+        }
+
+        .line-4 {
+            width: 88px;
+            height: 2px;
+            left: 194px;
+            bottom: 118px;
+            transform: rotate(28deg);
+        }
+
+        .line-5 {
+            width: 88px;
+            height: 2px;
+            right: 194px;
+            bottom: 118px;
+            transform: rotate(-28deg);
+        }
+
+        .hands-on-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .practice-card ol {
+            padding-left: 18px;
+            margin-top: 12px;
+            color: var(--ink-soft);
+            line-height: 1.5;
+        }
+
+        .practice-card li + li {
+            margin-top: 8px;
+        }
+
+        .highlight-band {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(90deg, rgba(255, 98, 0, 0.12), rgba(18, 60, 122, 0.08));
+        }
+
+        .highlight-band strong {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.08rem;
+        }
+
+        .closing-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .quote-panel {
+            padding: 24px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(145deg, rgba(18, 60, 122, 0.98), rgba(255, 98, 0, 0.9));
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .quote-panel blockquote {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.9rem;
+            line-height: 1.1;
+            max-width: 680px;
+        }
+
+        .quote-panel p {
+            color: rgba(255,255,255,0.78);
+            line-height: 1.45;
+            margin-top: 18px;
+        }
+
+        .next-steps {
+            background: rgba(255,255,255,0.84);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--line);
+            padding: 24px;
+        }
+
+        .next-steps h3 {
+            font-family: "Space Grotesk", sans-serif;
+            margin-bottom: 16px;
+        }
+
+        .nav-controls {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            display: flex;
+            gap: 10px;
+            z-index: 30;
+        }
+
+        .nav-controls button {
+            width: 52px;
+            height: 52px;
+            border: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--itau-orange), var(--itau-orange-deep));
+            color: var(--white);
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 16px 30px rgba(255, 98, 0, 0.28);
+        }
+
+        .nav-controls button:hover {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 1280px) {
+            .presentation-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                height: auto;
+            }
+
+            body {
+                overflow: auto;
+            }
+
+            main {
+                height: auto;
+                overflow: visible;
+            }
+
+            .slide,
+            .cover-slide {
+                height: auto;
+            }
+
+            .cover-layout,
+            .intro-layout,
+            .ecosystem-layout,
+            .closing-layout,
+            .grid-2,
+            .grid-3,
+            .tool-grid,
+            .hands-on-grid,
+            .principles-grid,
+            .compare-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 860px) {
+            main {
+                padding: 16px;
+            }
+
+            .slide {
+                padding: 22px;
+                border-radius: 24px;
+            }
+
+            .cover-title {
+                font-size: 2.5rem;
+            }
+
+            .slide-title {
+                font-size: 2rem;
+            }
+
+            .slide-header {
+                flex-direction: column;
+            }
+
+            .visual-network {
+                min-height: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .visual-center,
+            .visual-node,
+            .visual-line {
+                position: static;
+                width: 100%;
+                transform: none;
+            }
+
+            .visual-center {
+                border-radius: 24px;
+                height: auto;
+                padding: 20px;
+            }
+
+            .visual-line {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-shell">
+        <aside class="sidebar">
+            <div class="brand-box">
+                <img src="img/logoItau.jpg" alt="Logo Itau">
+                <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Workshop corporativo</span>
+                <h1>IA aplicada para produto, negocio e tecnologia</h1>
+                <p>Uma apresentacao para conectar valor pratico, escrita de prompts e criacao de agentes inteligentes.</p>
+            </div>
+
+            <div class="agenda-box">
+                <div class="box-title">Agenda</div>
+                <button class="menu-item active" data-slide="cover"><i class="fa-solid fa-house"></i> Inicio</button>
+                <button class="menu-item" data-slide="why-ai"><i class="fa-solid fa-bolt"></i> Por que usar IA?</button>
+                <button class="menu-item" data-slide="prompt-basics"><i class="fa-solid fa-pen-ruler"></i> Engenharia de prompt</button>
+                <button class="menu-item" data-slide="prompt-compare"><i class="fa-solid fa-code-compare"></i> Prompt ruim vs bom</button>
+                <button class="menu-item" data-slide="prompt-principles"><i class="fa-solid fa-list-check"></i> Principios simples</button>
+                <button class="menu-item" data-slide="ecosystem"><i class="fa-solid fa-diagram-project"></i> Ecossistema de IA</button>
+                <button class="menu-item" data-slide="hands-on"><i class="fa-solid fa-laptop-code"></i> Hands-on</button>
+                <button class="menu-item" data-slide="closing"><i class="fa-solid fa-flag-checkered"></i> Fechamento</button>
+            </div>
+        </aside>
+
+        <main>
+            <section id="cover" class="slide cover-slide active">
+                <div class="slide-inner cover-layout">
+                    <div>
+                        <h1 class="cover-title">Workshop <span>de IA</span></h1>
+                        <p class="cover-subtitle">Da Engenharia de Prompt a Criacao de Agentes Inteligentes</p>
+                        <div class="cover-footer">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>RT - Cartoes Alta Renda</span>
+                        </div>
+                    </div>
+
+                    <div class="cover-side-panel">
+                        <div>
+                            <h3>Trilha da apresentacao</h3>
+                            <div class="speaker-card">
+                                <strong>Valor pratico</strong>
+                                <span>Por que IA importa para analistas e onde o ganho aparece no dia a dia.</span>
+                            </div>
+                            <div class="speaker-card">
+                                <strong>Prompts melhores</strong>
+                                <span>Como escrever instrucoes mais claras e aproveitar melhor StackSpot e Copilot.</span>
+                            </div>
+                            <div class="speaker-card">
+                                <strong>Agentes autonomos</strong>
+                                <span>Como agentes e automacoes ampliam a execucao pratica com apoio do Devin.</span>
+                            </div>
+                        </div>
+                        <div class="cover-base"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="why-ai" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Introducao</div>
+                            <h2 class="slide-title">Por que usar Inteligencia Artificial?</h2>
+                            <p class="slide-subtitle">IA acelera pesquisa, sintese e preparacao de materiais, liberando mais tempo para analise, priorizacao e decisao.</p>
+                        </div>
+                        <div class="slide-tag">Introducao</div>
+                    </div>
+
+                    <div class="intro-layout">
+                        <div class="grid-2">
+                            <div class="feature-card">
+                                <i class="fa-solid fa-clock fa-xl"></i>
+                                <h3>Ganho de tempo real</h3>
+                                <p>Leitura, consolidacao e rascunhos passam a acontecer em minutos.</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fa-solid fa-magnifying-glass-chart fa-xl"></i>
+                                <h3>Mais contexto para decidir</h3>
+                                <p>A IA organiza informacoes e ajuda a estruturar recomendacoes com mais rapidez.</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fa-solid fa-layer-group fa-xl"></i>
+                                <h3>Aplicacoes praticas</h3>
+                                <ul class="feature-list">
+                                    <li>Resumir entrevistas e documentos.</li>
+                                    <li>Escrever historias e hipoteses.</li>
+                                    <li>Gerar perguntas para discovery.</li>
+                                    <li>Comparar opcoes e riscos.</li>
+                                </ul>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fa-solid fa-people-arrows fa-xl"></i>
+                                <h3>Valor no dia a dia</h3>
+                                <ul class="feature-list">
+                                    <li>Menos operacao.</li>
+                                    <li>Mais consistencia.</li>
+                                    <li>Mais velocidade.</li>
+                                    <li>Mais foco analitico.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="hero-visual">
+                            <div class="figure-space">
+                                <img src="https://images.pexels.com/photos/8439069/pexels-photo-8439069.jpeg?auto=compress&cs=tinysrgb&w=1200&h=900&fit=crop" alt="Profissional em ambiente corporativo com apoio de automacao e tecnologia avancada">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prompt-basics" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Engenharia de prompt</div>
+                            <h2 class="slide-title">O que e engenharia de prompt?</h2>
+                            <p class="slide-subtitle">E a habilidade de orientar bem a IA. Um prompt bem escrito reduz ambiguidade, melhora a utilidade da resposta e aproxima o resultado do contexto real do negocio.</p>
+                        </div>
+                        <div class="slide-tag">Prompting</div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="feature-card">
+                            <i class="fa-solid fa-bullseye fa-xl"></i>
+                            <h3>Direcionar o objetivo</h3>
+                            <p>Dizer claramente o que voce quer: resumir, comparar, gerar hipoteses, estruturar uma historia de usuario, criar um fluxo ou avaliar riscos.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-folder-open fa-xl"></i>
+                            <h3>Dar contexto suficiente</h3>
+                            <p>Explicar quem e o publico, qual e o cenario, qual e a restricao e qual formato de resposta ajuda mais na sua decisao.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-repeat fa-xl"></i>
+                            <h3>Refinar com iteracao</h3>
+                            <p>Quase nunca a melhor resposta sai na primeira tentativa. Ajustar instrucoes e exemplos faz parte do processo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prompt-compare" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Comparacao pratica</div>
+                            <h2 class="slide-title">Prompt ruim vs prompt bem estruturado</h2>
+                            <p class="slide-subtitle">A diferenca entre uma instrução generica e uma instrução bem formulada costuma ser a diferenca entre uma resposta vaga e um material aproveitavel.</p>
+                        </div>
+                        <div class="slide-tag">Comparacao pratica</div>
+                    </div>
+
+                    <div class="compare-layout">
+                        <div class="compare-card bad">
+                            <i class="fa-solid fa-triangle-exclamation fa-xl"></i>
+                            <h3>Prompt ruim</h3>
+                            <div class="prompt-box">Fale sobre IA para produto.</div>
+                            <div class="result-box">
+                                <strong>Resultado tipico</strong>
+                                <p>Resposta ampla, genérica, sem foco em analistas, sem contexto corporativo e sem direcionamento de formato.</p>
+                            </div>
+                        </div>
+
+                        <div class="compare-card good">
+                            <i class="fa-solid fa-circle-check fa-xl"></i>
+                            <h3>Prompt bem estruturado</h3>
+                            <div class="prompt-box">Explique, em linguagem executiva e objetiva, como a IA pode apoiar analistas de produto e negocio em um banco. Traga 3 exemplos praticos, um risco de uso inadequado e entregue em formato de topicos curtos para slide.</div>
+                            <div class="result-box">
+                                <strong>Resultado tipico</strong>
+                                <p>Resposta mais util, orientada ao publico, adequada ao contexto corporativo e pronta para virar material de apresentacao.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prompt-principles" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Tecnicas simples</div>
+                            <h2 class="slide-title">Quatro principios que resolvem a maior parte dos casos</h2>
+                            <p class="slide-subtitle">Sem alongar demais a teoria: para a maioria das tarefas do dia a dia, quatro principios basicos ja elevam bastante a qualidade da resposta.</p>
+                        </div>
+                        <div class="slide-tag">Boas praticas</div>
+                    </div>
+
+                    <div class="principles-grid">
+                        <div class="principle-card">
+                            <div class="principle-index">1</div>
+                            <h3>Clareza</h3>
+                            <p>Escreva o objetivo da forma mais direta possivel. Evite pedidos vagos e verbos genéricos.</p>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-index">2</div>
+                            <h3>Contexto</h3>
+                            <p>Explique para quem e a resposta, em que cenário ela sera usada e quais restricoes importam.</p>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-index">3</div>
+                            <h3>Especificidade</h3>
+                            <p>Defina formato, nivel de profundidade, quantidade de itens e estilo esperado.</p>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-index">4</div>
+                            <h3>Iteracao</h3>
+                            <p>Peça ajustes, acrescente exemplos e refine o prompt ate a resposta ficar realmente aproveitavel.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ecosystem" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Ecossistema de IA</div>
+                            <h2 class="slide-title">Ferramentas diferentes, papeis complementares</h2>
+                            <p class="slide-subtitle">Em um contexto corporativo, a melhor estrategia normalmente nao e escolher uma unica ferramenta para tudo. E combinar ferramentas de acordo com o tipo de trabalho.</p>
+                        </div>
+                        <div class="slide-tag">Visao integrada</div>
+                    </div>
+
+                    <div class="ecosystem-layout">
+                        <div>
+                            <div class="tool-grid">
+                                <div class="tool-card">
+                                    <img src="img/logoCopilot.jpg" alt="Logo GitHub Copilot">
+                                    <h3>GitHub Copilot</h3>
+                                    <p>Excelente para escrita assistida, refinamento, prototipacao, exploracao tecnica e apoio no fluxo de trabalho do desenvolvedor e do analista tecnico.</p>
+                                    <div class="score-row">
+                                        <span class="score-chip">Prompts</span>
+                                        <span class="score-chip">Codigo</span>
+                                        <span class="score-chip">Refino</span>
+                                    </div>
+                                </div>
+
+                                <div class="tool-card">
+                                    <img src="img/logoStackspot.jpg" alt="Logo StackSpot AI">
+                                    <h3>StackSpot AI</h3>
+                                    <p>Forte para criar agentes com contexto corporativo, conectar knowledge sources, aplicar instrucoes e estruturar automacoes com mais governanca.</p>
+                                    <div class="score-row">
+                                        <span class="score-chip">Agentes</span>
+                                        <span class="score-chip">Contexto</span>
+                                        <span class="score-chip">Fluxos</span>
+                                    </div>
+                                </div>
+
+                                <div class="tool-card">
+                                    <img src="img/logoDevin.png" alt="Logo Devin">
+                                    <h3>Devin</h3>
+                                    <p>Mais orientado a execucao de tarefas tecnicas mais extensas, automacao de implementacao, investigacao e apoio em entregas mais autonomas.</p>
+                                    <div class="score-row">
+                                        <span class="score-chip">Execucao</span>
+                                        <span class="score-chip">Automacao</span>
+                                        <span class="score-chip">Agentes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="highlight-band">
+                                <div>
+                                    <strong>Leitura recomendada para o publico</strong>
+                                    <p>Copilot acelera ideacao e refinamento. StackSpot estrutura agentes com contexto. Devin entra quando a execucao precisa de mais autonomia operacional.</p>
+                                </div>
+                                <i class="fa-solid fa-arrows-to-circle fa-2x" style="color: var(--itau-orange);"></i>
+                            </div>
+                        </div>
+
+                        <div class="visual-card">
+                            <div class="eyebrow">Visual sugerido</div>
+                            <h3>Copilot conectado ao ecossistema de trabalho</h3>
+                            <p>Em vez de usar uma imagem externa, o slide pode mostrar visualmente o Copilot no centro do fluxo e suas conexoes com ferramentas e contextos do dia a dia.</p>
+
+                            <div class="visual-network">
+                                <div class="visual-line line-1"></div>
+                                <div class="visual-line line-2"></div>
+                                <div class="visual-line line-3"></div>
+                                <div class="visual-line line-4"></div>
+                                <div class="visual-line line-5"></div>
+
+                                <div class="visual-center">
+                                    <i class="fa-solid fa-robot fa-2x"></i>
+                                    <strong>Copilot</strong>
+                                    <span>apoio continuo</span>
+                                </div>
+
+                                <div class="visual-node node-top">
+                                    <i class="fa-solid fa-code"></i>
+                                    <strong>VS Code</strong>
+                                    <span>edicao, chat e aceleracao tecnica</span>
+                                </div>
+                                <div class="visual-node node-left">
+                                    <i class="fa-brands fa-github"></i>
+                                    <strong>GitHub</strong>
+                                    <span>repositorios, issues e colaboracao</span>
+                                </div>
+                                <div class="visual-node node-right">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                    <strong>Documentos</strong>
+                                    <span>briefings, historias e materiais</span>
+                                </div>
+                                <div class="visual-node node-bottom-left">
+                                    <i class="fa-solid fa-people-group"></i>
+                                    <strong>Times</strong>
+                                    <span>produto, negocio e tecnologia</span>
+                                </div>
+                                <div class="visual-node node-bottom-right">
+                                    <i class="fa-solid fa-gears"></i>
+                                    <strong>Agentes</strong>
+                                    <span>StackSpot e automacoes especializadas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hands-on" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Pratica</div>
+                            <h2 class="slide-title">Hands-on: como essa conversa sai do conceito e vira uso real</h2>
+                            <p class="slide-subtitle">O fechamento conecta a parte conceitual com demonstracoes objetivas. Cada ferramenta entra em um papel claro, sem sobreposicao desnecessaria.</p>
+                        </div>
+                        <div class="slide-tag">Demonstracao pratica</div>
+                    </div>
+
+                    <div class="hands-on-grid">
+                        <div class="practice-card">
+                            <i class="fa-brands fa-github fa-xl"></i>
+                            <h3>Como criar um agente no Copilot</h3>
+                            <ol>
+                                <li>Definir o objetivo do agente e o tipo de tarefa que ele deve apoiar.</li>
+                                <li>Escrever instrucoes claras com contexto, publico e limites.</li>
+                                <li>Testar iterativamente ate estabilizar o comportamento esperado.</li>
+                            </ol>
+                        </div>
+
+                        <div class="practice-card">
+                            <i class="fa-solid fa-hexagon-nodes fa-xl"></i>
+                            <h3>Como criar um agente no StackSpot</h3>
+                            <ol>
+                                <li>Escolher o caso de uso e a base de conhecimento necessaria.</li>
+                                <li>Configurar instrucoes, ferramentas e conexoes relevantes.</li>
+                                <li>Validar o fluxo com perguntas reais do time.</li>
+                            </ol>
+                        </div>
+
+                        <div class="practice-card">
+                            <i class="fa-solid fa-terminal fa-xl"></i>
+                            <h3>Demonstracao pratica do Devin</h3>
+                            <ol>
+                                <li>Apresentar um desafio concreto de implementacao ou investigacao.</li>
+                                <li>Mostrar como a ferramenta planeja e executa etapas.</li>
+                                <li>Explicar quando faz sentido usar mais autonomia tecnica.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="highlight-band">
+                        <div>
+                            <strong>Sequencia sugerida em palco</strong>
+                            <p>Copilot e StackSpot entram como exemplos de orientacao e configuracao. Devin fecha mostrando autonomia aplicada a uma tarefa real.</p>
+                        </div>
+                        <i class="fa-solid fa-play fa-2x" style="color: var(--itau-orange);"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section id="closing" class="slide">
+                <div class="slide-inner">
+                    <div class="slide-header">
+                        <div>
+                            <div class="slide-kicker">Fechamento</div>
+                            <h2 class="slide-title">IA gera mais valor quando une boa escrita, contexto e execucao</h2>
+                            <p class="slide-subtitle">A mensagem final e simples: para analistas e times corporativos, o ganho nao esta em usar IA de forma aleatoria, e sim em usar bem. Prompt melhor gera resposta melhor. Contexto melhor gera decisao melhor.</p>
+                        </div>
+                        <div class="slide-tag">Encerramento</div>
+                    </div>
+
+                    <div class="closing-layout">
+                        <div class="quote-panel">
+                            <div>
+                                <blockquote>IA nao e sobre perguntar qualquer coisa. E sobre perguntar do jeito certo para obter algo realmente util.</blockquote>
+                                <p>Com boas tecnicas de prompt e com o uso adequado de ferramentas como Copilot, StackSpot e Devin, o time passa a operar com mais velocidade, consistencia e profundidade.</p>
+                            </div>
+                            <div class="cover-base">Espaco para perguntas, comentarios e proximos passos</div>
+                        </div>
+
+                        <div class="next-steps">
+                            <h3>Mensagem que fica</h3>
+                            <ul class="clean-list">
+                                <li>Comece por casos simples e recorrentes.</li>
+                                <li>Refine a forma de pedir antes de julgar a resposta.</li>
+                                <li>Escolha a ferramenta pelo trabalho que precisa ser feito.</li>
+                                <li>Use IA para ampliar a capacidade analitica do time.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="nav-controls">
+        <button type="button" id="prev-slide" aria-label="Slide anterior"><i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" id="next-slide" aria-label="Proximo slide"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <script>
+        const slideIds = [
+            "cover",
+            "why-ai",
+            "prompt-basics",
+            "prompt-compare",
+            "prompt-principles",
+            "ecosystem",
+            "hands-on",
+            "closing"
+        ];
+
+        const slides = slideIds.map((id) => document.getElementById(id));
+        const menuItems = document.querySelectorAll(".menu-item");
+        const prevButton = document.getElementById("prev-slide");
+        const nextButton = document.getElementById("next-slide");
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, slideIndex) => {
+                slide.classList.toggle("active", slideIndex === currentIndex);
+            });
+
+            menuItems.forEach((item, itemIndex) => {
+                item.classList.toggle("active", itemIndex === currentIndex);
+            });
+
+        }
+
+        menuItems.forEach((item, index) => {
+            item.addEventListener("click", () => showSlide(index));
+        });
+
+        prevButton.addEventListener("click", () => showSlide(currentIndex - 1));
+        nextButton.addEventListener("click", () => showSlide(currentIndex + 1));
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                showSlide(currentIndex + 1);
+            }
+            if (event.key === "ArrowLeft") {
+                showSlide(currentIndex - 1);
+            }
+        });
+    </script>
+</body>
+</html>
